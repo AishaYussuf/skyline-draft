@@ -437,23 +437,23 @@ export const App: React.FC = () => {
         {/* BLUE SIDE */}
         <section className="panel side-panel side-blue" aria-labelledby="blue-side-heading">
           <div className="side-header">
-            <div>
-              <span className="side-tag">Blue Side (First Pick)</span>
-              <h2 id="blue-side-heading">{blueTeamLabel}</h2>
+            <div className="side-header-top">
+              <span className="side-tag">Blue Side · First Pick</span>
+              <div className="inline-row">
+                <button type="button" className="btn-ghost btn-compact" onClick={handleSwapSides}>
+                  Swap
+                </button>
+                <button
+                  type="button"
+                  className="btn-secondary btn-compact"
+                  aria-pressed={activeGame.winner === activeGame.blueTeam}
+                  onClick={() => handleSetWinner(activeGame.blueTeam)}
+                >
+                  {activeGame.winner === activeGame.blueTeam ? 'Winner ✓' : 'Mark Win'}
+                </button>
+              </div>
             </div>
-            <div className="inline-row">
-              <button type="button" className="btn-ghost" onClick={handleSwapSides}>
-                Swap Sides
-              </button>
-              <button
-                type="button"
-                className="btn-secondary"
-                aria-pressed={activeGame.winner === activeGame.blueTeam}
-                onClick={() => handleSetWinner(activeGame.blueTeam)}
-              >
-                {activeGame.winner === activeGame.blueTeam ? 'Winner ✓' : 'Mark Win'}
-              </button>
-            </div>
+            <h2 id="blue-side-heading">{blueTeamLabel}</h2>
           </div>
 
           <div className="ban-strip" aria-label="Blue side bans">
@@ -657,22 +657,22 @@ export const App: React.FC = () => {
         {/* RED SIDE */}
         <section className="panel side-panel side-red" aria-labelledby="red-side-heading">
           <div className="side-header">
-            <div>
-              <span className="side-tag">Red Side (Counter Pick)</span>
-              <h2 id="red-side-heading">{redTeamLabel}</h2>
+            <div className="side-header-top">
+              <span className="side-tag">Red Side · Counter Pick</span>
+              <button
+                type="button"
+                className="btn-secondary btn-compact"
+                aria-pressed={activeGame.winner !== null && activeGame.winner !== activeGame.blueTeam}
+                onClick={() =>
+                  handleSetWinner(activeGame.blueTeam === 'C9' ? 'OPP' : 'C9')
+                }
+              >
+                {activeGame.winner !== null && activeGame.winner !== activeGame.blueTeam
+                  ? 'Winner ✓'
+                  : 'Mark Win'}
+              </button>
             </div>
-            <button
-              type="button"
-              className="btn-secondary"
-              aria-pressed={activeGame.winner !== null && activeGame.winner !== activeGame.blueTeam}
-              onClick={() =>
-                handleSetWinner(activeGame.blueTeam === 'C9' ? 'OPP' : 'C9')
-              }
-            >
-              {activeGame.winner !== null && activeGame.winner !== activeGame.blueTeam
-                ? 'Winner ✓'
-                : 'Mark Win'}
-            </button>
+            <h2 id="red-side-heading">{redTeamLabel}</h2>
           </div>
 
           <div className="ban-strip" aria-label="Red side bans">
